@@ -195,29 +195,6 @@ class _ActiveJourneyPageState extends State<ActiveJourneyPage> {
           ),
         ],
       ),
-      actions: [
-        IconButton(
-          icon: Icon(
-            _isAudioPlaying
-                ? Icons.volume_up_rounded
-                : Icons.volume_mute_rounded,
-            color: _isAudioPlaying ? colors.secondary : colors.onSurfaceVariant,
-          ),
-          onPressed: () {
-            setState(() => _isAudioPlaying = !_isAudioPlaying);
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  _isAudioPlaying
-                      ? 'Playing Ambepussa & Kurunegala Cultural Audio Narrative 🎧'
-                      : 'Audio narration paused.',
-                ),
-                duration: const Duration(seconds: 2),
-              ),
-            );
-          },
-        ),
-      ],
     );
   }
 
