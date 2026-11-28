@@ -841,34 +841,22 @@ class _OnboardingPageState extends State<OnboardingPage> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _buildFeaturePill(
-                icon: Icons.auto_awesome_rounded,
-                iconColor: OnboardingTokens.primaryDark,
-                label: appState.tr('ai_smart_itineraries'),
-              ),
+              _buildFeaturePill(label: appState.tr('ai_smart_itineraries')),
               const SizedBox(width: 8),
-              _buildFeaturePill(
-                icon: Icons.verified_rounded,
-                iconColor: const Color(0xFFF3A638),
-                label: appState.tr('transparent_fares'),
-              ),
+              _buildFeaturePill(label: appState.tr('transparent_fares')),
             ],
           ),
         ),
         const SizedBox(height: 8),
         // Bottom Row: Local Heritage (Centered)
-        _buildFeaturePill(
-          icon: Icons.temple_buddhist_rounded,
-          iconColor: OnboardingTokens.primaryDark,
-          label: appState.tr('local_heritage'),
-        ),
+        _buildFeaturePill(label: appState.tr('local_heritage')),
       ],
     );
   }
 
   Widget _buildFeaturePill({
-    required IconData icon,
-    required Color iconColor,
+    IconData? icon,
+    Color? iconColor,
     required String label,
   }) {
     return Container(
@@ -880,8 +868,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 15, color: iconColor),
-          const SizedBox(width: 6),
+          if (icon != null) ...[
+            Icon(icon, size: 15, color: iconColor),
+            const SizedBox(width: 6),
+          ],
           Text(
             label,
             style: const TextStyle(
